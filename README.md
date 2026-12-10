@@ -1,4 +1,4 @@
-# Clinic Inbox: MedGemma 2 + Laya, on-device
+# Clinic Inbox: MedGemma 2 + Laya + LangGraph
 
 A primary-care inbox assistant that runs entirely on one machine. Laya triages every message in about 0.3 s. MedGemma 2 reads the chart and drafts a reply. A clinician approves, edits or rejects every item. Nothing is ever sent to a patient.
 
@@ -84,9 +84,3 @@ What this shows:
 - **No decision model is a safety net by itself.** Base and fine-tune each caught only 1 of 4 red flags. The fine-tune gave the suicidal-ideation message 9%, and the K⁺ 5.9 result 2%. The keyword rule layer catches all 4, which is why it stays.
 - **Specialty transfers poorly to short patient messages** (2/6 for both Laya models, against 4/6 for MedGemma). The fine-tune learned transcription-note style, such as "SOAP / Chart / Progress Notes", not portal messages.
 - **One emergency is missed by every engine:** the vomiting diabetic on empagliflozin. The reference label says emergency because of possible euglycemic DKA. No engine rated it above "same day".
-
-## Known limits
-
-- Neither Laya model's probabilities are calibrated for inbox triage. The fine-tune was calibrated on specialty classification only. Both missed the suicidal-ideation message and the K⁺ 5.9 result, and the rule layer caught them. Treat the numbers as rankings, not risks.
-- The triage engine defaults to the medical fine-tune. For base Laya, use `LAYA_BACKEND=laya LAYA_MODEL=convaiinnovations/laya ./run.sh`.
-- MedGemma 2 E4B is a small model. Use it for summaries and drafts, not diagnosis.
