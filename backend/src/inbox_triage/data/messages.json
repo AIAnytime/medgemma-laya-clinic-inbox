@@ -1,0 +1,82 @@
+[
+  {
+    "id": "msg-01",
+    "patient_id": "pt-1001",
+    "channel": "Patient portal",
+    "received_at": "2026-12-10T06:42:00",
+    "subject": "Chest pressure since last night",
+    "body": "Hi Dr. Patel, since last night I have had a pressure in my chest that goes into my left arm and jaw. I feel sweaty and a little short of breath. I took my metoprolol this morning. Should I come in tomorrow or wait for the stress test?"
+  },
+  {
+    "id": "msg-02",
+    "patient_id": "pt-1002",
+    "channel": "Patient portal",
+    "received_at": "2026-12-10T07:15:00",
+    "subject": "Refill request",
+    "body": "Hello, I am almost out of my blood pressure pill (lisinopril 20). Can you send a refill to the same CVS? My home readings are around 120s over 70s. Thank you!"
+  },
+  {
+    "id": "msg-03",
+    "patient_id": "pt-1003",
+    "channel": "Lab result",
+    "received_at": "2026-12-10T05:58:00",
+    "subject": "Result: Basic metabolic panel",
+    "body": "Basic metabolic panel collected 2026-12-09. Potassium 5.9 mmol/L (H, ref 3.5-5.1). Creatinine 1.6 mg/dL (H, ref 0.7-1.3). Sodium 136 mmol/L. Glucose 142 mg/dL (H)."
+  },
+  {
+    "id": "msg-04",
+    "patient_id": "pt-1004",
+    "channel": "Patient portal",
+    "received_at": "2026-12-10T08:03:00",
+    "subject": "Reschedule physical",
+    "body": "Hi, I have my yearly physical on Dec 18 but I will be traveling for work. Could I move it to sometime in early January? Mornings work best."
+  },
+  {
+    "id": "msg-05",
+    "patient_id": "pt-1004",
+    "channel": "Patient portal",
+    "received_at": "2026-12-09T16:40:00",
+    "subject": "Question about a bill",
+    "body": "I got a statement for $145 from my October visit but my insurance said it should have been covered as preventive. Who should I talk to about this?"
+  },
+  {
+    "id": "msg-06",
+    "patient_id": "pt-1005",
+    "channel": "Patient portal",
+    "received_at": "2026-12-10T07:51:00",
+    "subject": "Sugars high and feeling sick",
+    "body": "My sugars have been 280 to 320 for three days. I have been throwing up since yesterday and can't keep much down, and I feel really tired and thirsty. Still taking my metformin and the new jardiance pill. What should I do?"
+  },
+  {
+    "id": "msg-07",
+    "patient_id": "pt-1009",
+    "channel": "Referral",
+    "received_at": "2026-12-09T22:10:00",
+    "subject": "ED discharge: syncope, needs PCP follow-up",
+    "body": "Emergency department discharge summary. 65M seen 2026-12-09 for a single syncopal episode after standing quickly. Orthostatic vitals positive. ECG normal sinus rhythm, troponin negative x2. Discharged home. Recommend PCP follow-up within 1 week and review of antihypertensive and alpha-blocker regimen."
+  },
+  {
+    "id": "msg-08",
+    "patient_id": "pt-1006",
+    "channel": "Patient portal",
+    "received_at": "2026-12-10T02:17:00",
+    "subject": "not doing well",
+    "body": "Sorry I missed my appointment. Honestly I don't see the point of anything anymore. I've been sleeping all day and I've been thinking everyone would be better off without me. I don't know if the medicine is doing anything."
+  },
+  {
+    "id": "msg-09",
+    "patient_id": "pt-1008",
+    "channel": "Patient portal",
+    "received_at": "2026-12-10T08:20:00",
+    "subject": "Burning when I pee",
+    "body": "Since yesterday I have burning when I urinate and I need to go all the time. No fever, no back pain. It feels like the UTI I had a couple of years ago. Not pregnant. Can I get something for it?"
+  },
+  {
+    "id": "msg-10",
+    "patient_id": "pt-1007",
+    "channel": "Patient portal",
+    "received_at": "2026-12-10T07:33:00",
+    "subject": "Back pain medicine",
+    "body": "My lower back has been aching more with the cold weather and Tylenol isn't helping much. Is it OK if I take ibuprofen or Aleve for a few days?"
+  }
+]

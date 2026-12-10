@@ -1,0 +1,209 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'InterV'; src: url('../frontend/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+:root { --bg:#eef0f3; --s:#fff; --b:#c9cfd7; --t:#1c2430; --m:#5d6877; --blue:#1d5fc4; --bsoft:#e8f0fb; --red:#b42318; }
+* { box-sizing: border-box; }
+body { margin:0; width:1800px; height:1120px; background:var(--bg); font-family:'InterV', system-ui, sans-serif; color:var(--t); font-feature-settings:'tnum'; }
+.abs { position:absolute; }
+.box { position:absolute; background:var(--s); border:1.5px solid var(--b); border-radius:10px; padding:12px 14px; }
+.h { font-size:15px; font-weight:650; }
+.sub { font-size:12.5px; color:var(--m); margin-top:2px; }
+.mono { font-family: ui-monospace, Menlo, monospace; font-size:11.5px; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+.chip { font-size:11.5px; padding:2px 7px; border:1px solid var(--b); border-radius:4px; background:#f6f7f9; white-space:nowrap; }
+.chip.m { font-family: ui-monospace, Menlo, monospace; font-size:11px; }
+.lbl { position:absolute; font-size:11.5px; color:var(--m); background:var(--bg); padding:0 4px; }
+.tag { display:inline-block; font-size:10.5px; font-weight:600; letter-spacing:.02em; color:var(--blue); background:var(--bsoft); border:1px solid #bcd2f2; border-radius:4px; padding:1px 6px; margin-bottom:6px; }
+.tag.g { color:#5d6877; background:#f1f3f5; border-color:var(--b); }
+.tag.r { color:var(--red); background:#fdecea; border-color:#f5c6c1; }
+ul { margin:6px 0 0; padding:0; list-style:none; font-size:12px; line-height:1.55; }
+ul li::before { content:'·'; color:var(--m); margin-right:6px; }
+.node { position:absolute; width:170px; height:76px; background:var(--s); border:2px solid var(--blue); border-radius:10px; padding:9px 12px; }
+.node .n { font-family: ui-monospace, Menlo, monospace; font-size:13px; font-weight:600; }
+.node .a { font-size:11.5px; color:var(--m); margin-top:3px; }
+.node.human { border-color:#1f7a4d; }
+.panel { position:absolute; border:1.5px solid #9fb8de; background:rgba(29,95,196,.035); border-radius:12px; }
+.store { position:absolute; left:1290px; width:440px; background:var(--s); border:1.5px solid var(--b); border-radius:10px; padding:10px 14px; }
+.store .h { font-size:13.5px; }
+</style>
+</head>
+<body>
+
+<div class="abs" style="left:40px; top:26px;">
+  <div style="font-size:24px; font-weight:700;">Clinic Inbox: on-device agent architecture</div>
+  <div class="sub" style="font-size:13.5px; margin-top:4px;">MedGemma 2 E4B · Laya medical fine-tune (Snapcall) · LangGraph · FastAPI · React. Synthetic patients only.</div>
+</div>
+
+<!-- workstation boundary -->
+<div class="abs" style="left:40px; top:96px; width:1720px; height:930px; border:2px dashed #9aa3ae; border-radius:16px;"></div>
+<div class="lbl" style="left:60px; top:87px; font-weight:600; color:var(--t);">Workstation: Apple M3 · 16 GB unified memory · bound to 127.0.0.1:8020 · HF_HUB_OFFLINE=1 · no outbound network at runtime</div>
+
+<svg class="abs" style="left:0; top:0;" width="1800" height="1120">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d5fc4"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7d8796"/></marker>
+  </defs>
+  <!-- clinician -> UI -->
+  <path d="M280 183 L340 183" stroke="#1d5fc4" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <!-- UI <-> API -->
+  <path d="M790 226 L790 270" stroke="#1d5fc4" stroke-width="2" fill="none" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <!-- API -> LangGraph -->
+  <path d="M790 360 L790 410" stroke="#1d5fc4" stroke-width="2" fill="none" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <!-- graph edges -->
+  <path d="M280 538 L330 538" stroke="#1d5fc4" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <path d="M500 538 L550 538" stroke="#1d5fc4" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <path d="M720 538 L770 538" stroke="#1d5fc4" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <path d="M940 538 L990 538" stroke="#1d5fc4" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <path d="M195 500 C 195 455, 635 455, 635 498" stroke="#1d5fc4" stroke-width="1.6" stroke-dasharray="6 5" fill="none" marker-end="url(#ar)"/>
+  <!-- START / END -->
+  <circle cx="96" cy="538" r="7" fill="#1c2430"/>
+  <path d="M103 538 L110 538" stroke="#1c2430" stroke-width="2"/>
+  <path d="M1160 538 L1196 538" stroke="#1d5fc4" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <circle cx="1210" cy="538" r="9" fill="none" stroke="#1c2430" stroke-width="2"/><circle cx="1210" cy="538" r="4.5" fill="#1c2430"/>
+  <!-- nodes -> runtimes (dashed grey) -->
+  <path d="M195 576 L195 710" stroke="#7d8796" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#ag)"/>
+  <path d="M415 576 L465 710" stroke="#7d8796" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#ag)"/>
+  <path d="M635 576 L620 710" stroke="#7d8796" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#ag)"/>
+  <path d="M855 576 L855 710" stroke="#7d8796" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#ag)"/>
+  <path d="M855 710 C 600 660, 300 660, 230 710" stroke="#7d8796" stroke-width="1.2" stroke-dasharray="3 4" fill="none" marker-end="url(#ag)"/>
+  <path d="M1075 576 L1075 710" stroke="#1f7a4d" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-start="url(#ag)" marker-end="url(#ag)"/>
+  <!-- to stores -->
+  <path d="M1240 315 L1290 315" stroke="#7d8796" stroke-width="1.6" fill="none" marker-end="url(#ag)"/>
+  <path d="M1240 618 L1290 618" stroke="#7d8796" stroke-width="1.6" fill="none" marker-end="url(#ag)"/>
+  <path d="M1240 345 C 1265 345, 1265 455, 1290 455" stroke="#7d8796" stroke-width="1.6" fill="none" marker-end="url(#ag)"/>
+</svg>
+
+<!-- row A -->
+<div class="box" style="left:80px; top:140px; width:200px; height:86px; border-color:#1f7a4d;">
+  <span class="tag g">HUMAN</span>
+  <div class="h">Clinician</div>
+  <div class="sub">reviews every item</div>
+</div>
+<div class="box" style="left:340px; top:140px; width:900px; height:86px;">
+  <div class="h">Web UI <span class="sub" style="display:inline; margin-left:6px;">React 19 · TypeScript · Vite 8 · served by FastAPI</span></div>
+  <div class="chips">
+    <span class="chip">Inbox worklist</span><span class="chip">Agent workflow (live SVG)</span><span class="chip">Chart + source-id citations</span>
+    <span class="chip">Approve / Edit / Reject</span><span class="chip">+ New message</span><span class="chip">Evaluation</span><span class="chip">Audit log</span>
+  </div>
+</div>
+<div class="lbl" style="left:800px; top:238px;">JSON over HTTP · poll 2 s</div>
+
+<!-- row B -->
+<div class="box" style="left:340px; top:270px; width:900px; height:90px;">
+  <div class="h">API + worker <span class="sub" style="display:inline; margin-left:6px;">FastAPI · Uvicorn · Python 3.12 · uv</span></div>
+  <div class="chips">
+    <span class="chip m">GET /api/inbox</span><span class="chip m">GET /api/items/{id}</span><span class="chip m">POST /api/messages</span>
+    <span class="chip m">POST /api/items/{id}/decision</span><span class="chip m">GET /api/eval</span><span class="chip m">GET /api/audit</span>
+    <span class="chip">priority queue: red flag → urgency → time</span>
+  </div>
+</div>
+<div class="lbl" style="left:800px; top:377px;">graph.stream() · Command(resume=decision)</div>
+
+<!-- row C: LangGraph -->
+<div class="panel" style="left:80px; top:410px; width:1160px; height:250px;"></div>
+<div class="abs" style="left:96px; top:420px;">
+  <span class="tag">ORCHESTRATOR</span>
+  <span class="h" style="margin-left:6px;">LangGraph 1.3</span>
+  <span class="sub" style="display:inline; margin-left:6px;">StateGraph(ItemState) · thread_id = message id</span>
+</div>
+<div class="lbl" style="left:330px; top:452px; background:transparent;">admin route (scheduling, billing): skip chart review</div>
+<div class="lbl" style="left:250px; top:582px; background:transparent; font-family:ui-monospace,Menlo,monospace; font-size:10.5px;">is_clinical() → clinical</div>
+
+<div class="node" style="left:110px; top:500px;"><div class="n">triage</div><div class="a">Triage agent</div></div>
+<div class="node" style="left:330px; top:500px;"><div class="n">chart_review</div><div class="a">Chart-review agent</div></div>
+<div class="node" style="left:550px; top:500px;"><div class="n">draft</div><div class="a">Drafting agent</div></div>
+<div class="node" style="left:770px; top:500px;"><div class="n">verify</div><div class="a">Verifier agent</div></div>
+<div class="node human" style="left:990px; top:500px;"><div class="n">clinician_review</div><div class="a">interrupt() · waits for human</div></div>
+
+<div class="abs chip" style="left:110px; top:618px;">SqliteSaver checkpointer: state saved after every node, restart-safe</div>
+
+<!-- row D: runtimes -->
+<div class="box" style="left:80px; top:710px; width:250px; height:250px;">
+  <span class="tag">SYSTEM 1 · DECISION MODEL</span>
+  <div class="h">Laya medical fine-tune</div>
+  <div class="mono" style="color:var(--m); margin-top:2px;">ai-anytime/laya-medical-decision-model</div>
+  <ul>
+    <li>base convaiinnovations/laya, 396M encoder</li>
+    <li>Snapcall 0.1.2 · SFT + RLCD</li>
+    <li>PyTorch · MPS · ~0.3 s / message</li>
+    <li><b>score</b> urgency (4 levels)</li>
+    <li><b>choice</b> route (5 queues)</li>
+    <li><b>noul</b> red flag (P(true))</li>
+  </ul>
+</div>
+<div class="box" style="left:350px; top:710px; width:400px; height:250px;">
+  <span class="tag">SYSTEM 2 · LLM</span>
+  <div class="h">MedGemma 2 E4B</div>
+  <div class="mono" style="color:var(--m); margin-top:2px;">medgemma2:e4b · Gemma 4 · nvfp4 · 7.5 GB</div>
+  <ul>
+    <li>Ollama 0.40 · OpenAI-compatible <span class="mono">/v1/chat/completions</span></li>
+    <li>openai Python SDK · temperature 0.2</li>
+    <li><span class="mono">reasoning_effort="none"</span> (thinking off)</li>
+    <li><span class="mono">json_schema</span>: sources ∈ chart ids + MSG</li>
+    <li>chart_review: key points, concerns, gaps</li>
+    <li>draft: reply, actions, own route + urgency</li>
+  </ul>
+</div>
+<div class="box" style="left:770px; top:710px; width:190px; height:250px;">
+  <span class="tag g">CHECKS</span>
+  <div class="h">Verifier</div>
+  <ul>
+    <li>cited ids exist in chart</li>
+    <li>Laya vs MedGemma route / urgency agreement</li>
+    <li>Laya grounding score (shown, not enforced)</li>
+  </ul>
+</div>
+<div class="box" style="left:980px; top:710px; width:190px; height:250px; border-color:#1f7a4d;">
+  <span class="tag g">HUMAN-IN-THE-LOOP</span>
+  <div class="h">Decision</div>
+  <ul>
+    <li>approve · edit · reject</li>
+    <li>change route</li>
+    <li>nothing sent to patients</li>
+  </ul>
+</div>
+<div class="box" style="left:80px; top:972px; width:1090px; height:40px; padding:9px 14px; border-color:#f5c6c1; background:#fffafa;">
+  <span class="tag r" style="margin:0 8px 0 0;">SAFETY</span><span style="font-size:12px;">Red-flag rules (regex + negation) run beside Laya · red flag ⇒ fixed safety reply (911 / 988 / same-day), never the LLM text</span>
+</div>
+
+<!-- right: stores -->
+<div class="abs" style="left:1290px; top:120px;"><span class="tag g">DATA · LOCAL FILES</span></div>
+<div class="store" style="top:146px;">
+  <div class="h">Synthetic EHR</div>
+  <div class="mono" style="color:var(--m);">patients.json · messages.json · live_messages.json</div>
+  <div class="sub">chart lines carry source ids P1 · M1 · A1 · L1 · N1</div>
+</div>
+<div class="store" style="top:270px; height:92px;">
+  <div class="h">Audit log</div>
+  <div class="mono" style="color:var(--m);">var/audit.sqlite</div>
+  <div class="sub">append-only (SQLite triggers) · SHA-256 hash chain · ids and hashes only, no patient text</div>
+</div>
+<div class="store" style="top:420px;">
+  <div class="h">Evaluation results</div>
+  <div class="mono" style="color:var(--m);">eval/compare.py → eval_results.json</div>
+  <div class="sub">galileo-ai/medical_transcription_40 test (496) + 10-message inbox</div>
+</div>
+<div class="store" style="top:580px;">
+  <div class="h">Graph state</div>
+  <div class="mono" style="color:var(--m);">var/graph_checkpoints.sqlite</div>
+  <div class="sub">LangGraph SqliteSaver, one thread per message</div>
+</div>
+<div class="store" style="top:710px; height:118px;">
+  <div class="h">Model weights (downloaded once)</div>
+  <ul>
+    <li><span class="mono">~/.ollama/models</span>: medgemma2:e4b, 7.5 GB</li>
+    <li><span class="mono">~/.cache/huggingface</span>: laya-medical-decision-model, 1.6 GB</li>
+    <li>then served offline</li>
+  </ul>
+</div>
+<div class="store" style="top:850px; height:110px; border-style:dashed;">
+  <div class="h">Production swap (not in this build)</div>
+  <div class="sub"><span class="mono">LLM_BASE_URL</span> → vLLM serving MedGemma 2 26B-A4B on a hospital GPU · SSO + MFA · TLS · encryption at rest</div>
+</div>
+
+<div class="abs sub" style="left:40px; top:1040px; font-size:12px;">Solid blue: request / control flow · dashed grey: model calls and storage · dashed blue: conditional edge · LangGraph node names as in backend/src/inbox_triage/graph.py</div>
+</body>
+</html>

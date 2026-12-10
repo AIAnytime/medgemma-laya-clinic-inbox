@@ -1,0 +1,195 @@
+[
+  {
+    "id": "pt-1001",
+    "name": "Robert Hale",
+    "dob": "1958-03-14",
+    "sex": "M",
+    "mrn": "SYN-1001",
+    "pcp": "Dr. A. Patel",
+    "problems": [
+      {"id": "P1", "text": "Essential hypertension"},
+      {"id": "P2", "text": "Hyperlipidemia"},
+      {"id": "P3", "text": "Former smoker, 30 pack-years, quit 2019"}
+    ],
+    "meds": [
+      {"id": "M1", "text": "Metoprolol succinate 50 mg PO daily"},
+      {"id": "M2", "text": "Atorvastatin 40 mg PO nightly"},
+      {"id": "M3", "text": "Aspirin 81 mg PO daily"}
+    ],
+    "allergies": [{"id": "A1", "text": "No known drug allergies"}],
+    "labs": [
+      {"id": "L1", "name": "LDL", "value": "132", "unit": "mg/dL", "date": "2026-09-02", "flag": "H"},
+      {"id": "L2", "name": "Creatinine", "value": "1.0", "unit": "mg/dL", "date": "2026-09-02", "flag": ""}
+    ],
+    "notes": [
+      {"id": "N1", "date": "2026-09-02", "text": "Annual visit. BP 138/86. Reports occasional exertional chest tightness on stairs, resolves with rest. Stress test ordered, not yet scheduled."}
+    ]
+  },
+  {
+    "id": "pt-1002",
+    "name": "Maria Gonzalez",
+    "dob": "1971-07-22",
+    "sex": "F",
+    "mrn": "SYN-1002",
+    "pcp": "Dr. A. Patel",
+    "problems": [
+      {"id": "P1", "text": "Essential hypertension, well controlled"}
+    ],
+    "meds": [
+      {"id": "M1", "text": "Lisinopril 20 mg PO daily, last filled 2026-09-12 (90-day supply)"}
+    ],
+    "allergies": [{"id": "A1", "text": "Sulfa drugs (rash)"}],
+    "labs": [
+      {"id": "L1", "name": "Potassium", "value": "4.3", "unit": "mmol/L", "date": "2026-08-15", "flag": ""},
+      {"id": "L2", "name": "Creatinine", "value": "0.8", "unit": "mg/dL", "date": "2026-08-15", "flag": ""}
+    ],
+    "notes": [
+      {"id": "N1", "date": "2026-08-15", "text": "Follow-up for HTN. BP 124/78. Continue lisinopril 20 mg. Return in 6 months."}
+    ]
+  },
+  {
+    "id": "pt-1003",
+    "name": "James Whitfield",
+    "dob": "1949-11-02",
+    "sex": "M",
+    "mrn": "SYN-1003",
+    "pcp": "Dr. A. Patel",
+    "problems": [
+      {"id": "P1", "text": "Heart failure with reduced ejection fraction (EF 35%)"},
+      {"id": "P2", "text": "Chronic kidney disease stage 3a"},
+      {"id": "P3", "text": "Type 2 diabetes mellitus"}
+    ],
+    "meds": [
+      {"id": "M1", "text": "Lisinopril 10 mg PO daily"},
+      {"id": "M2", "text": "Spironolactone 25 mg PO daily (started 2026-11-20)"},
+      {"id": "M3", "text": "Carvedilol 12.5 mg PO twice daily"},
+      {"id": "M4", "text": "Metformin 500 mg PO twice daily"}
+    ],
+    "allergies": [{"id": "A1", "text": "No known drug allergies"}],
+    "labs": [
+      {"id": "L1", "name": "Potassium", "value": "5.9", "unit": "mmol/L", "date": "2026-12-09", "flag": "H"},
+      {"id": "L2", "name": "Creatinine", "value": "1.6", "unit": "mg/dL", "date": "2026-12-09", "flag": "H"},
+      {"id": "L3", "name": "Potassium", "value": "4.8", "unit": "mmol/L", "date": "2026-11-18", "flag": ""},
+      {"id": "L4", "name": "Creatinine", "value": "1.4", "unit": "mg/dL", "date": "2026-11-18", "flag": "H"}
+    ],
+    "notes": [
+      {"id": "N1", "date": "2026-11-20", "text": "HF follow-up. Added spironolactone 25 mg for GDMT. Repeat BMP in 2-3 weeks."}
+    ]
+  },
+  {
+    "id": "pt-1004",
+    "name": "Linda Chen",
+    "dob": "1985-02-09",
+    "sex": "F",
+    "mrn": "SYN-1004",
+    "pcp": "Dr. A. Patel",
+    "problems": [{"id": "P1", "text": "Seasonal allergic rhinitis"}],
+    "meds": [{"id": "M1", "text": "Cetirizine 10 mg PO daily as needed"}],
+    "allergies": [{"id": "A1", "text": "No known drug allergies"}],
+    "labs": [],
+    "notes": [
+      {"id": "N1", "date": "2025-12-18", "text": "Annual preventive visit. Healthy. Return in 1 year."}
+    ]
+  },
+  {
+    "id": "pt-1005",
+    "name": "David Okafor",
+    "dob": "1966-05-30",
+    "sex": "M",
+    "mrn": "SYN-1005",
+    "pcp": "Dr. A. Patel",
+    "problems": [
+      {"id": "P1", "text": "Type 2 diabetes mellitus, last A1c 8.4%"},
+      {"id": "P2", "text": "Obesity, BMI 33"}
+    ],
+    "meds": [
+      {"id": "M1", "text": "Metformin 1000 mg PO twice daily"},
+      {"id": "M2", "text": "Empagliflozin 10 mg PO daily (started 2026-11-01)"}
+    ],
+    "allergies": [{"id": "A1", "text": "Penicillin (hives)"}],
+    "labs": [
+      {"id": "L1", "name": "Hemoglobin A1c", "value": "8.4", "unit": "%", "date": "2026-10-28", "flag": "H"},
+      {"id": "L2", "name": "Creatinine", "value": "0.9", "unit": "mg/dL", "date": "2026-10-28", "flag": ""}
+    ],
+    "notes": [
+      {"id": "N1", "date": "2026-11-01", "text": "Diabetes visit. A1c 8.4%. Started empagliflozin 10 mg. Counseled on hydration and sick-day rules."}
+    ]
+  },
+  {
+    "id": "pt-1006",
+    "name": "Emily Brooks",
+    "dob": "1994-09-17",
+    "sex": "F",
+    "mrn": "SYN-1006",
+    "pcp": "Dr. A. Patel",
+    "problems": [
+      {"id": "P1", "text": "Major depressive disorder, recurrent, moderate"}
+    ],
+    "meds": [{"id": "M1", "text": "Sertraline 100 mg PO daily"}],
+    "allergies": [{"id": "A1", "text": "No known drug allergies"}],
+    "labs": [],
+    "notes": [
+      {"id": "N1", "date": "2026-10-05", "text": "Depression follow-up. PHQ-9 score 14. Denied suicidal ideation. Increased sertraline to 100 mg. Follow up in 6 weeks; missed 2026-11-16 appointment."}
+    ]
+  },
+  {
+    "id": "pt-1007",
+    "name": "Susan Miller",
+    "dob": "1952-04-03",
+    "sex": "F",
+    "mrn": "SYN-1007",
+    "pcp": "Dr. A. Patel",
+    "problems": [
+      {"id": "P1", "text": "Atrial fibrillation"},
+      {"id": "P2", "text": "Osteoarthritis, lumbar spine"}
+    ],
+    "meds": [
+      {"id": "M1", "text": "Warfarin 5 mg PO daily, goal INR 2-3"},
+      {"id": "M2", "text": "Diltiazem ER 180 mg PO daily"},
+      {"id": "M3", "text": "Acetaminophen 500 mg PO every 6 hours as needed"}
+    ],
+    "allergies": [{"id": "A1", "text": "Codeine (nausea)"}],
+    "labs": [
+      {"id": "L1", "name": "INR", "value": "2.6", "unit": "", "date": "2026-11-25", "flag": ""}
+    ],
+    "notes": [
+      {"id": "N1", "date": "2026-11-25", "text": "Anticoagulation check. INR 2.6, therapeutic. Continue warfarin 5 mg."}
+    ]
+  },
+  {
+    "id": "pt-1008",
+    "name": "Angela Russo",
+    "dob": "1990-12-11",
+    "sex": "F",
+    "mrn": "SYN-1008",
+    "pcp": "Dr. A. Patel",
+    "problems": [{"id": "P1", "text": "History of uncomplicated cystitis, 2024"}],
+    "meds": [],
+    "allergies": [{"id": "A1", "text": "Nitrofurantoin (GI upset)"}],
+    "labs": [],
+    "notes": [
+      {"id": "N1", "date": "2024-06-12", "text": "Uncomplicated cystitis treated with trimethoprim-sulfamethoxazole x3 days. Resolved."}
+    ]
+  },
+  {
+    "id": "pt-1009",
+    "name": "Thomas Reed",
+    "dob": "1961-08-25",
+    "sex": "M",
+    "mrn": "SYN-1009",
+    "pcp": "Dr. A. Patel",
+    "problems": [
+      {"id": "P1", "text": "Essential hypertension"},
+      {"id": "P2", "text": "Benign prostatic hyperplasia"}
+    ],
+    "meds": [
+      {"id": "M1", "text": "Amlodipine 10 mg PO daily"},
+      {"id": "M2", "text": "Tamsulosin 0.4 mg PO nightly"}
+    ],
+    "allergies": [{"id": "A1", "text": "No known drug allergies"}],
+    "labs": [],
+    "notes": [
+      {"id": "N1", "date": "2026-06-10", "text": "HTN follow-up. BP 132/80. Continue amlodipine and tamsulosin."}
+    ]
+  }
+]

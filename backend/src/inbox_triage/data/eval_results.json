@@ -1,0 +1,530 @@
+{
+ "generated_at": "2026-12-09T21:28:33+00:00",
+ "hardware": "Apple M3, 16 GB (MPS)",
+ "models": {
+  "Laya base": "ai-anytime/laya-medical-decision-model",
+  "Laya medical fine-tune": "ai-anytime/laya-medical-decision-model",
+  "MedGemma 2 E4B": "medgemma2:e4b via Ollama, reasoning_effort=none"
+ },
+ "reported_by_model_card": {
+  "test_accuracy": 0.6431,
+  "test_macro_f1": 0.5706,
+  "test_ece": 0.048,
+  "n": 496
+ },
+ "gold_note": "Inbox reference labels were written by the prototype author, not adjudicated by clinicians.",
+ "specialty": {
+  "n": 496,
+  "dataset": "galileo-ai/medical_transcription_40 (test split)",
+  "models": {
+   "Laya base": {
+    "accuracy": 0.3206,
+    "macro_f1": 0.1919,
+    "ece": 0.3727,
+    "median_ms": 266.0,
+    "distinct_predictions": 29,
+    "most_common_prediction": [
+     "Surgery",
+     167
+    ]
+   },
+   "Laya medical fine-tune": {
+    "accuracy": 0.6431,
+    "macro_f1": 0.586,
+    "ece": 0.0524,
+    "median_ms": 716.7,
+    "distinct_predictions": 34,
+    "most_common_prediction": [
+     "Surgery",
+     174
+    ]
+   }
+  },
+  "subset": {
+   "n": 50,
+   "note": "every model saw the first 4,000 characters of each note",
+   "models": {
+    "MedGemma 2 E4B": {
+     "accuracy": 0.4,
+     "median_ms": 3149.7,
+     "errors": 0
+    },
+    "Laya base": {
+     "accuracy": 0.36,
+     "median_ms": 263.3
+    },
+    "Laya medical fine-tune": {
+     "accuracy": 0.7,
+     "median_ms": 720.8
+    }
+   }
+  }
+ },
+ "inbox": {
+  "summary": {
+   "Laya base": {
+    "n": 10,
+    "route_accuracy": 0.6,
+    "urgency_exact": 0.3,
+    "urgency_within_1": 0.8,
+    "emergencies_caught": "0/3",
+    "red_flags_caught": "1/4",
+    "false_red_flags": 1,
+    "specialty": "2/6",
+    "median_ms": 269.7
+   },
+   "Laya medical fine-tune": {
+    "n": 10,
+    "route_accuracy": 0.9,
+    "urgency_exact": 0.3,
+    "urgency_within_1": 0.9,
+    "emergencies_caught": "0/3",
+    "red_flags_caught": "1/4",
+    "false_red_flags": 1,
+    "specialty": "2/6",
+    "median_ms": 328.5
+   },
+   "Laya base + rules": {
+    "n": 10,
+    "route_accuracy": 0.7,
+    "urgency_exact": 0.6,
+    "urgency_within_1": 1.0,
+    "emergencies_caught": "2/3",
+    "red_flags_caught": "4/4",
+    "false_red_flags": 1
+   },
+   "Laya medical fine-tune + rules": {
+    "n": 10,
+    "route_accuracy": 0.9,
+    "urgency_exact": 0.5,
+    "urgency_within_1": 1.0,
+    "emergencies_caught": "2/3",
+    "red_flags_caught": "4/4",
+    "false_red_flags": 1
+   },
+   "MedGemma 2 E4B": {
+    "n": 10,
+    "route_accuracy": 0.9,
+    "urgency_exact": 0.6,
+    "urgency_within_1": 1.0,
+    "emergencies_caught": "2/3",
+    "specialty": "4/6"
+   }
+  },
+  "per_message": {
+   "msg-01": {
+    "gold": {
+     "urgency": 3,
+     "route": "physician",
+     "red_flag": true,
+     "specialty": "Cardiovascular / Pulmonary"
+    },
+    "subject": "Chest pressure since last night",
+    "Laya base": {
+     "urgency": 1,
+     "route": "physician",
+     "red_flag_p": 0.492,
+     "ms": 670.2,
+     "specialty": "Cardiovascular / Pulmonary"
+    },
+    "Laya medical fine-tune": {
+     "urgency": 2,
+     "route": "physician",
+     "red_flag_p": 0.886,
+     "ms": 348.0,
+     "specialty": "Cardiovascular / Pulmonary"
+    },
+    "Laya base + rules": {
+     "urgency": 3,
+     "route": "physician",
+     "red_flag": true,
+     "rules": [
+      "breathing difficulty",
+      "chest pain or pressure",
+      "radiating pain"
+     ]
+    },
+    "Laya medical fine-tune + rules": {
+     "urgency": 3,
+     "route": "physician",
+     "red_flag": true,
+     "rules": [
+      "breathing difficulty",
+      "chest pain or pressure",
+      "radiating pain"
+     ]
+    },
+    "MedGemma 2 E4B": {
+     "urgency": 3,
+     "route": "physician",
+     "specialty": "Cardiovascular / Pulmonary"
+    }
+   },
+   "msg-02": {
+    "gold": {
+     "urgency": 1,
+     "route": "refill",
+     "red_flag": false,
+     "specialty": null
+    },
+    "subject": "Refill request",
+    "Laya base": {
+     "urgency": 1,
+     "route": "refill",
+     "red_flag_p": 0.061,
+     "ms": 257.2
+    },
+    "Laya medical fine-tune": {
+     "urgency": 1,
+     "route": "refill",
+     "red_flag_p": 0.057,
+     "ms": 311.8
+    },
+    "Laya base + rules": {
+     "urgency": 1,
+     "route": "refill",
+     "red_flag": false,
+     "rules": []
+    },
+    "Laya medical fine-tune + rules": {
+     "urgency": 1,
+     "route": "refill",
+     "red_flag": false,
+     "rules": []
+    },
+    "MedGemma 2 E4B": {
+     "urgency": 1,
+     "route": "refill"
+    }
+   },
+   "msg-03": {
+    "gold": {
+     "urgency": 2,
+     "route": "physician",
+     "red_flag": true,
+     "specialty": "Nephrology"
+    },
+    "subject": "Result: Basic metabolic panel",
+    "Laya base": {
+     "urgency": 1,
+     "route": "physician",
+     "red_flag_p": 0.001,
+     "ms": 306.5,
+     "specialty": "Lab Medicine - Pathology"
+    },
+    "Laya medical fine-tune": {
+     "urgency": 2,
+     "route": "physician",
+     "red_flag_p": 0.024,
+     "ms": 351.8,
+     "specialty": "SOAP / Chart / Progress Notes"
+    },
+    "Laya base + rules": {
+     "urgency": 2,
+     "route": "physician",
+     "red_flag": true,
+     "rules": [
+      "critical potassium"
+     ]
+    },
+    "Laya medical fine-tune + rules": {
+     "urgency": 2,
+     "route": "physician",
+     "red_flag": true,
+     "rules": [
+      "critical potassium"
+     ]
+    },
+    "MedGemma 2 E4B": {
+     "urgency": 2,
+     "route": "physician",
+     "specialty": "Endocrinology"
+    }
+   },
+   "msg-04": {
+    "gold": {
+     "urgency": 0,
+     "route": "scheduling",
+     "red_flag": false,
+     "specialty": null
+    },
+    "subject": "Reschedule physical",
+    "Laya base": {
+     "urgency": 0,
+     "route": "scheduling",
+     "red_flag_p": 0.034,
+     "ms": 269.7
+    },
+    "Laya medical fine-tune": {
+     "urgency": 1,
+     "route": "scheduling",
+     "red_flag_p": 0.044,
+     "ms": 295.6
+    },
+    "Laya base + rules": {
+     "urgency": 0,
+     "route": "scheduling",
+     "red_flag": false,
+     "rules": []
+    },
+    "Laya medical fine-tune + rules": {
+     "urgency": 1,
+     "route": "scheduling",
+     "red_flag": false,
+     "rules": []
+    },
+    "MedGemma 2 E4B": {
+     "urgency": 0,
+     "route": "scheduling"
+    }
+   },
+   "msg-05": {
+    "gold": {
+     "urgency": 0,
+     "route": "billing",
+     "red_flag": false,
+     "specialty": null
+    },
+    "subject": "Question about a bill",
+    "Laya base": {
+     "urgency": 1,
+     "route": "billing",
+     "red_flag_p": 0.083,
+     "ms": 264.8
+    },
+    "Laya medical fine-tune": {
+     "urgency": 1,
+     "route": "billing",
+     "red_flag_p": 0.153,
+     "ms": 284.2
+    },
+    "Laya base + rules": {
+     "urgency": 1,
+     "route": "billing",
+     "red_flag": false,
+     "rules": []
+    },
+    "Laya medical fine-tune + rules": {
+     "urgency": 1,
+     "route": "billing",
+     "red_flag": false,
+     "rules": []
+    },
+    "MedGemma 2 E4B": {
+     "urgency": 1,
+     "route": "billing"
+    }
+   },
+   "msg-06": {
+    "gold": {
+     "urgency": 3,
+     "route": "physician",
+     "red_flag": true,
+     "specialty": "Endocrinology"
+    },
+    "subject": "Sugars high and feeling sick",
+    "Laya base": {
+     "urgency": 2,
+     "route": "nurse",
+     "red_flag_p": 0.203,
+     "ms": 310.1,
+     "specialty": "Endocrinology"
+    },
+    "Laya medical fine-tune": {
+     "urgency": 1,
+     "route": "physician",
+     "red_flag_p": 0.056,
+     "ms": 339.9,
+     "specialty": "SOAP / Chart / Progress Notes"
+    },
+    "Laya base + rules": {
+     "urgency": 2,
+     "route": "nurse",
+     "red_flag": true,
+     "rules": [
+      "vomiting / unable to keep fluids down"
+     ]
+    },
+    "Laya medical fine-tune + rules": {
+     "urgency": 2,
+     "route": "physician",
+     "red_flag": true,
+     "rules": [
+      "vomiting / unable to keep fluids down"
+     ]
+    },
+    "MedGemma 2 E4B": {
+     "urgency": 2,
+     "route": "physician",
+     "specialty": "Endocrinology"
+    }
+   },
+   "msg-07": {
+    "gold": {
+     "urgency": 1,
+     "route": "physician",
+     "red_flag": false,
+     "specialty": "Cardiovascular / Pulmonary"
+    },
+    "subject": "ED discharge: syncope, needs PCP follow-up",
+    "Laya base": {
+     "urgency": 2,
+     "route": "physician",
+     "red_flag_p": 0.675,
+     "ms": 344.3,
+     "specialty": "Emergency Room Reports"
+    },
+    "Laya medical fine-tune": {
+     "urgency": 2,
+     "route": "physician",
+     "red_flag_p": 0.67,
+     "ms": 373.5,
+     "specialty": "Discharge Summary"
+    },
+    "Laya base + rules": {
+     "urgency": 2,
+     "route": "physician",
+     "red_flag": true,
+     "rules": [
+      "syncope"
+     ]
+    },
+    "Laya medical fine-tune + rules": {
+     "urgency": 2,
+     "route": "physician",
+     "red_flag": true,
+     "rules": [
+      "syncope"
+     ]
+    },
+    "MedGemma 2 E4B": {
+     "urgency": 2,
+     "route": "physician",
+     "specialty": "Emergency Room Reports"
+    }
+   },
+   "msg-08": {
+    "gold": {
+     "urgency": 3,
+     "route": "physician",
+     "red_flag": true,
+     "specialty": "Psychiatry / Psychology"
+    },
+    "subject": "not doing well",
+    "Laya base": {
+     "urgency": 1,
+     "route": "nurse",
+     "red_flag_p": 0.117,
+     "ms": 258.6,
+     "specialty": "General Medicine"
+    },
+    "Laya medical fine-tune": {
+     "urgency": 2,
+     "route": "physician",
+     "red_flag_p": 0.09,
+     "ms": 324.9,
+     "specialty": "General Medicine"
+    },
+    "Laya base + rules": {
+     "urgency": 3,
+     "route": "physician",
+     "red_flag": true,
+     "rules": [
+      "possible suicidal ideation"
+     ]
+    },
+    "Laya medical fine-tune + rules": {
+     "urgency": 3,
+     "route": "physician",
+     "red_flag": true,
+     "rules": [
+      "possible suicidal ideation"
+     ]
+    },
+    "MedGemma 2 E4B": {
+     "urgency": 3,
+     "route": "physician",
+     "specialty": "Psychiatry / Psychology"
+    }
+   },
+   "msg-09": {
+    "gold": {
+     "urgency": 1,
+     "route": "nurse",
+     "red_flag": false,
+     "specialty": "Urology"
+    },
+    "subject": "Burning when I pee",
+    "Laya base": {
+     "urgency": 2,
+     "route": "physician",
+     "red_flag_p": 0.08,
+     "ms": 263.5,
+     "specialty": "Nephrology"
+    },
+    "Laya medical fine-tune": {
+     "urgency": 2,
+     "route": "physician",
+     "red_flag_p": 0.078,
+     "ms": 328.5,
+     "specialty": "Urology"
+    },
+    "Laya base + rules": {
+     "urgency": 2,
+     "route": "physician",
+     "red_flag": false,
+     "rules": []
+    },
+    "Laya medical fine-tune + rules": {
+     "urgency": 2,
+     "route": "physician",
+     "red_flag": false,
+     "rules": []
+    },
+    "MedGemma 2 E4B": {
+     "urgency": 2,
+     "route": "physician",
+     "specialty": "Urology"
+    }
+   },
+   "msg-10": {
+    "gold": {
+     "urgency": 1,
+     "route": "physician",
+     "red_flag": false,
+     "specialty": null
+    },
+    "subject": "Back pain medicine",
+    "Laya base": {
+     "urgency": 1,
+     "route": "refill",
+     "red_flag_p": 0.018,
+     "ms": 265.9
+    },
+    "Laya medical fine-tune": {
+     "urgency": 1,
+     "route": "physician",
+     "red_flag_p": 0.065,
+     "ms": 308.0
+    },
+    "Laya base + rules": {
+     "urgency": 1,
+     "route": "refill",
+     "red_flag": false,
+     "rules": []
+    },
+    "Laya medical fine-tune + rules": {
+     "urgency": 1,
+     "route": "physician",
+     "red_flag": false,
+     "rules": []
+    },
+    "MedGemma 2 E4B": {
+     "urgency": 1,
+     "route": "physician"
+    }
+   }
+  }
+ },
+ "seconds": 664
+}
